@@ -37,7 +37,7 @@ class DogVaccinationStrategyTest {
     }
 
     @ParameterizedTest
-    @CsvSource("3, 1", "6, 2", "8, 2", "9, 2", "12, 2")
+    @CsvSource("3, 1", "5, 1", "6, 3", "8, 3", "9, 3", "12, 3")
     fun `should  save  vaccines  based  on  pet  age`(
         weeks: Int,
         times: Int,
@@ -69,9 +69,39 @@ class DogVaccinationStrategyTest {
 
         verify(vaccinationRepository).saveAll(
             argThat { vaccinations: List<Vaccination> ->
-                vaccinations.size == 2 &&
+                vaccinations.size == 3 &&
                     vaccinations.any { it.name == "C6CV" } &&
-                    vaccinations.any { it.name == "Deworming" }
+                    vaccinations.any { it.name == "Deworming" } &&
+                    vaccinations.any { it.name == "Grooming" }
+            },
+        )
+    }
+
+    @Test
+    fun `should not save grooming for dogs younger than 6 weeks`() {
+        pet.birthDate = LocalDate.now().minusWeeks(5)
+
+        dogVaccinationStrategy.vaccinate(pet)
+
+        verify(vaccinationRepository).saveAll(
+            argThat { vaccinations: List<Vaccination> ->
+                vaccinations.none { it.name == "Grooming" }
+            },
+        )
+    }
+
+    @Test
+    fun `should save grooming for dogs 6 weeks old`() {
+        pet.birthDate = LocalDate.now().minusWeeks(6)
+
+        dogVaccinationStrategy.vaccinate(pet)
+
+        verify(vaccinationRepository).saveAll(
+            argThat { vaccinations: List<Vaccination> ->
+                vaccinations.size == 3 &&
+                    vaccinations.any { it.name == "Puppy" } &&
+                    vaccinations.any { it.name == "Deworming" } &&
+                    vaccinations.any { it.name == "Grooming" }
             },
         )
     }
