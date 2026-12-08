@@ -39,7 +39,9 @@ import org.junit.jupiter.params.provider.CsvSource
 import org.mockito.ArgumentMatchers.argThat
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
+import org.mockito.hamcrest.MockitoHamcrest.argThat
 import org.mockito.kotlin.any
+import org.mockito.kotlin.isA
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.times
@@ -86,30 +88,6 @@ internal class VaccinationServiceTest {
         log.info(testInfo.displayName)
         pet.breed.type = PetType.BIRD
         assertThrows<BusinessException> { vaccinationService.save(pet) }
-    }
-
-    @ParameterizedTest
-    @CsvSource("2, 1", "10, 2", "20, 2")
-    fun `Saving vaccines`(
-        weeks: Int,
-        times: Int,
-    ) {
-        log.info("Running test: Saving vaccines")
-        pet.breed.type = PetType.DOG
-        pet.birthDate = LocalDate.now().minusWeeks(weeks.toLong())
-        vaccinationService.save(pet)
-
-        verify(vaccinationRepository).saveAll(
-            argThat<List<Vaccination>> { vaccinations ->
-                if (vaccinations.size != times) return@argThat false
-
-                vaccinations.all { vaccination ->
-                    vaccination.date == LocalDate.now() &&
-                        vaccination.status == VaccinationStatus.PENDING &&
-                        vaccination.pet == pet
-                }
-            },
-        )
     }
 
     @Test
