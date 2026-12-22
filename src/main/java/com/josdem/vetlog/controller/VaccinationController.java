@@ -52,6 +52,11 @@ public class VaccinationController {
         log.info("Editing pet: {}", uuid);
         var pet = petService.getPetByUuid(uuid);
         final var vaccinations = vaccinationService.getVaccinesByStatus(pet, VaccinationStatus.APPLIED);
+        var optional = vaccinations.stream()
+                .filter(it -> it.getStatus().equals(VaccinationStatus.APPLIED)
+                        && it.getName().equals("Grooming"))
+                .findFirst();
+        optional.ifPresent(vaccination -> vaccinationService.updateGrooming(vaccination));
         final var modelAndView = new ModelAndView("vaccination/list");
         modelAndView.addObject("vaccinations", vaccinations);
         modelAndView.addObject("uuid", uuid);
