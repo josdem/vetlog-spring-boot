@@ -182,6 +182,25 @@ internal class VaccinationServiceTest {
         verify(vaccinationRepository, never()).findAllByPetId(1L)
     }
 
+    @Test
+    fun `should update grooming`(testInfo: TestInfo) {
+        log.info(testInfo.displayName)
+        val grooming = getGrooming()
+        vaccinationService.updateGrooming(grooming)
+
+        assertEquals(VaccinationStatus.PENDING, grooming.status)
+        verify(vaccinationRepository).save(grooming)
+    }
+
+    private fun getGrooming() =
+        Vaccination().apply {
+            id = 1L
+            name = "Grooming"
+            date = LocalDate.now()
+            status = VaccinationStatus.APPLIED
+            pet = pet
+        }
+
     private fun getPetCommand() =
         PetCommand().apply {
             id = 1L
