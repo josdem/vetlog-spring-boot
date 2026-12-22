@@ -46,4 +46,15 @@ public class VaccinationController {
         modelAndView.addObject("uuid", petUuid);
         return modelAndView;
     }
+
+    @GetMapping(value = "/update")
+    public ModelAndView update(@RequestParam("uuid") String uuid) {
+        log.info("Editing pet: {}", uuid);
+        var pet = petService.getPetByUuid(uuid);
+        final var vaccinations = vaccinationService.getVaccinesByStatus(pet, VaccinationStatus.APPLIED);
+        final var modelAndView = new ModelAndView("vaccination/list");
+        modelAndView.addObject("vaccinations", vaccinations);
+        modelAndView.addObject("uuid", uuid);
+        return modelAndView;
+    }
 }
