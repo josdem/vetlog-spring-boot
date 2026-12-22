@@ -190,4 +190,40 @@ class VaccinationControllerTest {
             .andExpect(status().isOk())
             .andExpect(view().name("pet/create"))
     }
+
+    @Test
+    @Transactional
+    @WithMockUser(username = "josdem", password = "12345678", roles = ["USER"])
+    fun `should update grooming vaccination with status pending`(testInfo: TestInfo) {
+        log.info(testInfo.displayName)
+        registerPet()
+
+        val pet =
+            petRepository
+                .findByUuid(PET_UUID)
+                .orElseThrow { RuntimeException("Pet not found") }
+
+        vaccinationRepository.saveAll(
+            listOf(
+                Vaccination(
+                    null,
+                    "Grooming",
+                    LocalDate.of(2026, 12, 22),
+                    VaccinationStatus.APPLIED,
+                    pet,
+                ),
+            ),
+        )
+
+        val request =
+            get("/vaccination/update")
+                .param("uuid", PET_UUID)
+
+        mockMvc
+            .perform(request)
+            .andExpect(status().isOk())
+            .andExpect(model().attributeExists("vaccinations"))
+            .andExpect(view().name("vaccination/list"))
+            .andReturn()
+    }
 }

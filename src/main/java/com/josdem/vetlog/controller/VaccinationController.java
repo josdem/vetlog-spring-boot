@@ -56,7 +56,7 @@ public class VaccinationController {
                 .filter(it -> it.getStatus().equals(VaccinationStatus.APPLIED)
                         && it.getName().equals("Grooming"))
                 .findFirst();
-        optional.ifPresent(vaccination -> vaccinationService.updateGrooming(vaccination));
+        optional.ifPresent(vaccinationService::updateGrooming);
         final var modelAndView = new ModelAndView("vaccination/list");
         modelAndView.addObject("vaccinations", vaccinations);
         modelAndView.addObject("uuid", uuid);
