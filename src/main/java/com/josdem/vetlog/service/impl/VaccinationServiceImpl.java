@@ -82,4 +82,11 @@ public class VaccinationServiceImpl implements VaccinationService {
                         + pet.getBreed().getType()));
         strategy.updateVaccines(previousVaccines, petCommand.getVaccines(), pet);
     }
+
+    @Override
+    public void updateGrooming(Vaccination vaccination) {
+        log.info("Updating grooming: {}", vaccination);
+        vaccination.setStatus(VaccinationStatus.PENDING);
+        vaccinationRepository.save(vaccination);
+    }
 }

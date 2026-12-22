@@ -32,4 +32,6 @@ public interface VaccinationService {
     void deleteVaccinesByPet(Pet pet);
 
     void updateVaccinations(PetCommand petCommand, Pet pet);
+
+    void updateGrooming(Vaccination vaccination);
 }
