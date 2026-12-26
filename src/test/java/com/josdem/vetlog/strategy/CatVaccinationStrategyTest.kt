@@ -280,4 +280,15 @@ class CatVaccinationStrategyTest {
             },
         )
     }
+
+    @Test
+    fun `should not create TRICAT if cat is not a kitten`() {
+        pet.birthDate = LocalDate.now().minusYears(2)
+        val previous = Vaccination(1L, "Deworming", LocalDate.now(), VaccinationStatus.PENDING, pet)
+        val applied = Vaccination(1L, "Deworming", LocalDate.now(), VaccinationStatus.APPLIED, pet)
+
+        catVaccinationStrategy.updateVaccines(listOf(previous), listOf(applied), pet)
+
+        verify(vaccinationRepository, never()).save(any())
+    }
 }
