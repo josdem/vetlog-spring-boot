@@ -84,6 +84,14 @@ public class CatVaccinationStrategy implements VaccinationStrategy {
                 vaccinationRepository.save(
                         new Vaccination(null, TRICAT, LocalDate.now().plusYears(1), VaccinationStatus.NEW, pet));
             }
+
+            if (DEWORMING.equalsIgnoreCase(appliedName)) {
+                long weeks = ChronoUnit.WEEKS.between(pet.getBirthDate(), LocalDate.now());
+                if (weeks <= 8) {
+                    vaccinationRepository.save(
+                            new Vaccination(null, TRICAT, LocalDate.now().plusDays(21), VaccinationStatus.NEW, pet));
+                }
+            }
         }
     }
 }
