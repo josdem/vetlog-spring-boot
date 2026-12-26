@@ -262,4 +262,22 @@ class CatVaccinationStrategyTest {
             argThat { vaccination -> vaccination.name == "FeLV" },
         )
     }
+
+    @Test
+    fun `should create TRICAT for a kitten`() {
+        pet.birthDate = LocalDate.now().minusWeeks(6)
+        val previous = Vaccination(1L, "Deworming", LocalDate.now(), VaccinationStatus.PENDING, pet)
+        val applied = Vaccination(1L, "Deworming", LocalDate.now(), VaccinationStatus.APPLIED, pet)
+
+        catVaccinationStrategy.updateVaccines(listOf(previous), listOf(applied), pet)
+
+        verify(vaccinationRepository).save(
+            argThat { vaccination ->
+                vaccination.name == "TRICAT" &&
+                    vaccination.date == LocalDate.now().plusDays(21) &&
+                    vaccination.status == VaccinationStatus.NEW &&
+                    vaccination.pet == pet
+            },
+        )
+    }
 }
