@@ -1,5 +1,5 @@
 /*
-  Copyright 2026 Jose Morales contact@josdem.io
+  Copyright 2027 Jose Morales contact@josdem.io
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -104,9 +104,9 @@ internal class VaccinationServiceTest {
         log.info(testInfo.displayName)
         whenever(vaccinationRepository.findAllByPet(pet)).thenReturn(
             listOf(
-                Vaccination(1L, "Rabies", LocalDate.of(2026, 5, 10), VaccinationStatus.APPLIED, pet),
+                Vaccination(1L, "Rabies", LocalDate.of(2027, 5, 10), VaccinationStatus.APPLIED, pet),
                 Vaccination(2L, "C6CV", LocalDate.of(2025, 1, 15), VaccinationStatus.APPLIED, pet),
-                Vaccination(3L, "Deworming", LocalDate.of(2026, 1, 1), VaccinationStatus.APPLIED, pet),
+                Vaccination(3L, "Deworming", LocalDate.of(2027, 1, 1), VaccinationStatus.APPLIED, pet),
                 Vaccination(4L, "Bordetella", LocalDate.of(2024, 1, 1), VaccinationStatus.PENDING, pet),
             ),
         )
