@@ -1,5 +1,5 @@
 /*
-  Copyright 2026 Jose Morales contact@josdem.io
+  Copyright 2027 Jose Morales contact@josdem.io
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -141,18 +141,18 @@ internal class PetBinderTest {
     fun `should only update date of APPLIED vaccinations when binding a pet from command`(testInfo: TestInfo) {
         log.info(testInfo.displayName)
         val petCommand = getPetCommand()
-        petCommand.birthDate = "2026-05-10"
+        petCommand.birthDate = "2027-05-10"
         setBreedExpectations()
 
-        val appliedVaccine = Vaccination(1L, "C6CV", LocalDate.of(2026, 5, 10), VaccinationStatus.APPLIED, null)
-        val pendingVaccine = Vaccination(2L, "Deworming", LocalDate.of(2026, 5, 10), VaccinationStatus.PENDING, null)
+        val appliedVaccine = Vaccination(1L, "C6CV", LocalDate.of(2027, 5, 10), VaccinationStatus.APPLIED, null)
+        val pendingVaccine = Vaccination(2L, "Deworming", LocalDate.of(2027, 5, 10), VaccinationStatus.PENDING, null)
         petCommand.vaccines = listOf(appliedVaccine, pendingVaccine)
 
         petBinder.bindPet(petCommand)
 
         assertEquals(LocalDate.now(), appliedVaccine.date)
         verify(vaccinationRepository, times(1)).save(appliedVaccine)
-        assertEquals(LocalDate.of(2026, 5, 10), pendingVaccine.date)
+        assertEquals(LocalDate.of(2027, 5, 10), pendingVaccine.date)
         verify(vaccinationRepository, times(0)).save(pendingVaccine)
     }
 
